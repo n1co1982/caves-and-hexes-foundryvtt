@@ -1,0 +1,9 @@
+{
+  "CNH": {
+    "Class": "Classe",
+    "PrimeRequisite": "Atributo Primário",
+    "Execution": "Execução",
+    "Ladinagem": "Ladinagem",
+    "TurnUndead": "Expulsar Mortos-Vivos"
+  }
+}

@@ -1,0 +1,61 @@
+<form class="cnh-sheet {{cssClass}}" autocomplete="off">
+  <header class="sheet-header">
+    <div class="identity-row">
+      <img class="profile small" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+      <div class="identity-fields">
+        <input name="name" type="text" value="{{item.name}}" placeholder="Nome"/>
+        <p>{{item.type}}</p>
+      </div>
+    </div>
+  </header>
+
+  {{#if (eq item.type 'weapon')}}
+    <section class="panel grid-2 compact">
+      <label>Dano <input type="text" name="system.damage" value="{{system.damage}}"/></label>
+      <label>Bônus <input type="number" name="system.bonus" value="{{system.bonus}}"/></label>
+      <label>Alcance <input type="text" name="system.range" value="{{system.range}}"/></label>
+      <label>Qtd <input type="number" name="system.quantity" value="{{system.quantity}}"/></label>
+      <label>Peso <input type="number" step="0.1" name="system.weight" value="{{system.weight}}"/></label>
+      <label>Equipado <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}/></label>
+    </section>
+  {{/if}}
+
+  {{#if (eq item.type 'armor')}}
+    <section class="panel grid-2 compact">
+      <label>CA <input type="number" name="system.ac" value="{{system.ac}}"/></label>
+      <label>CA Asc. <input type="number" name="system.aac" value="{{system.aac}}"/></label>
+      <label>Qtd <input type="number" name="system.quantity" value="{{system.quantity}}"/></label>
+      <label>Peso <input type="number" step="0.1" name="system.weight" value="{{system.weight}}"/></label>
+      <label>Equipado <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}/></label>
+    </section>
+  {{/if}}
+
+  {{#if (eq item.type 'spell')}}
+    <section class="panel grid-2 compact">
+      <label>Círculo <input type="number" min="1" max="6" name="system.circle" value="{{system.circle}}"/></label>
+      <label>Tradição <input type="text" name="system.tradition" value="{{system.tradition}}"/></label>
+      <label>Memorizada <input type="checkbox" name="system.memorized" {{#if system.memorized}}checked{{/if}}/></label>
+      <label>Rolagem <input type="text" name="system.roll" value="{{system.roll}}"/></label>
+    </section>
+  {{/if}}
+
+  {{#if (eq item.type 'equipment')}}
+    <section class="panel grid-2 compact">
+      <label>Qtd <input type="number" name="system.quantity" value="{{system.quantity}}"/></label>
+      <label>Peso <input type="number" step="0.1" name="system.weight" value="{{system.weight}}"/></label>
+      <label>Custo <input type="text" name="system.cost" value="{{system.cost}}"/></label>
+      <label>Equipado <input type="checkbox" name="system.equipped" {{#if system.equipped}}checked{{/if}}/></label>
+    </section>
+  {{/if}}
+
+  {{#if (eq item.type 'feature')}}
+    <section class="panel grid-1 compact">
+      <label>Rolagem <input type="text" name="system.roll" value="{{system.roll}}"/></label>
+    </section>
+  {{/if}}
+
+  <section class="panel">
+    <h3>Descrição</h3>
+    <textarea name="system.description" rows="14">{{system.description}}</textarea>
+  </section>
+</form>

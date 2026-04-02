@@ -1,0 +1,200 @@
+<form class="cnh-sheet {{cssClass}}" autocomplete="off">
+  <header class="sheet-header grid-2">
+    <div class="identity-row">
+      <img class="profile" src="{{actor.img}}" data-edit="img" title="{{actor.name}}"/>
+      <div class="identity-fields">
+        <input name="name" type="text" value="{{actor.name}}" placeholder="Nome"/>
+        <div class="grid-3 compact">
+          <label>Classe
+            <select name="system.details.classKey">
+              <option value="">—</option>
+              {{#each config.classes as |cls key|}}
+                <option value="{{key}}" {{#if (eq ../system.details.classKey key)}}selected{{/if}}>{{cls.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Nível <input type="number" name="system.details.level" value="{{system.details.level}}" min="1"/></label>
+          <label>XP <input type="number" name="system.details.xp.value" value="{{system.details.xp.value}}" min="0"/></label>
+        </div>
+        <div class="grid-3 compact">
+          <label>Alinhamento <input type="text" name="system.details.alignment" value="{{system.details.alignment}}"/></label>
+          <label>Título <input type="text" name="system.details.title" value="{{system.details.title}}"/></label>
+          <label>Próx. nível <input type="number" value="{{system.details.xp.next}}" disabled/></label>
+        </div>
+      </div>
+    </div>
+    <div class="summary-boxes grid-2">
+      <div class="stat-box"><span>HP</span><input type="number" name="system.hp.value" value="{{system.hp.value}}"/> / <input type="number" name="system.hp.max" value="{{system.hp.max}}"/></div>
+      <div class="stat-box"><span>HD</span><input type="text" name="system.hp.hd" value="{{system.hp.hd}}"/></div>
+      <div class="stat-box"><span>CA</span><input type="number" value="{{system.ac.value}}" disabled/></div>
+      <div class="stat-box"><span>CA Asc.</span><input type="number" value="{{system.aac.value}}" disabled/></div>
+      <div class="stat-box"><span>TAC0</span><input type="number" value="{{system.thac0.value}}" disabled/></div>
+      <div class="stat-box"><span>Bônus Ataque</span><input type="number" value="{{system.thac0.bba}}" disabled/></div>
+      <div class="stat-box"><span>Mov.</span><input type="number" value="{{system.movement.base}}" disabled/></div>
+      <div class="stat-box"><span>Atributo Prim.</span><input type="text" value="{{system.details.primeRequisite}}" disabled/></div>
+    </div>
+  </header>
+
+  <nav class="tabs" data-group="primary">
+    <a class="item" data-tab="principal">Principal</a>
+    <a class="item" data-tab="inventario">Inventário</a>
+    <a class="item" data-tab="magia">Magia</a>
+    <a class="item" data-tab="habilidades">Habilidades</a>
+    <a class="item" data-tab="notas">Notas</a>
+  </nav>
+
+  <section class="sheet-body">
+    <div class="tab" data-group="primary" data-tab="principal">
+      <section class="panel">
+        <h3>Atributos</h3>
+        <div class="grid-6 compact">
+          <label>FOR<input type="number" name="system.scores.str.value" value="{{system.scores.str.value}}"/></label>
+          <label>INT<input type="number" name="system.scores.int.value" value="{{system.scores.int.value}}"/></label>
+          <label>SAB<input type="number" name="system.scores.wis.value" value="{{system.scores.wis.value}}"/></label>
+          <label>DES<input type="number" name="system.scores.dex.value" value="{{system.scores.dex.value}}"/></label>
+          <label>CON<input type="number" name="system.scores.con.value" value="{{system.scores.con.value}}"/></label>
+          <label>CAR<input type="number" name="system.scores.cha.value" value="{{system.scores.cha.value}}"/></label>
+        </div>
+      </section>
+      <section class="panel">
+        <h3>Salvaguardas</h3>
+        <div class="grid-5 compact saves-grid">
+          <button type="button" data-action="roll-save" data-save="death">Morte {{system.saves.death.value}}</button>
+          <button type="button" data-action="roll-save" data-save="wand">Varinha {{system.saves.wand.value}}</button>
+          <button type="button" data-action="roll-save" data-save="paralysis">Paralisia {{system.saves.paralysis.value}}</button>
+          <button type="button" data-action="roll-save" data-save="breath">Sopro {{system.saves.breath.value}}</button>
+          <button type="button" data-action="roll-save" data-save="spell">Feitiço {{system.saves.spell.value}}</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h3>Resumo da classe</h3>
+        <div class="grid-2">
+          <div><strong>Pré-requisitos:</strong> {{system.classData.prerequisites}}</div>
+          <div><strong>Armaduras:</strong> {{system.classData.armor}}</div>
+          <div><strong>Armas:</strong> {{system.classData.weapons}}</div>
+          <div><strong>Idiomas:</strong> {{#each system.languages.value}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab" data-group="primary" data-tab="inventario">
+      <section class="panel">
+        <div class="panel-header"><h3>Armas</h3><button type="button" data-action="item-create" data-type="weapon">+ Arma</button></div>
+        <div class="item-list">
+          {{#each weapons as |item|}}
+            <div class="item-row" data-item-id="{{item._id}}">
+              <label><input type="checkbox" name="items.{{item._id}}.system.equipped" {{#if item.system.equipped}}checked{{/if}} disabled/> {{item.name}}</label>
+              <span>{{item.system.damage}}</span>
+              <span>{{item.system.range}}</span>
+              <div class="row-actions"><button type="button" data-action="roll-weapon">Ataque</button><button type="button" data-action="item-edit">Editar</button><button type="button" data-action="item-delete">X</button></div>
+            </div>
+          {{/each}}
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-header"><h3>Armaduras</h3><button type="button" data-action="item-create" data-type="armor">+ Armadura</button></div>
+        <div class="item-list">
+          {{#each armors as |item|}}
+            <div class="item-row" data-item-id="{{item._id}}">
+              <span>{{item.name}}</span>
+              <span>CA {{item.system.ac}}</span>
+              <span>CA Asc {{item.system.aac}}</span>
+              <div class="row-actions"><button type="button" data-action="item-edit">Editar</button><button type="button" data-action="item-delete">X</button></div>
+            </div>
+          {{/each}}
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-header"><h3>Equipamentos</h3><button type="button" data-action="item-create" data-type="equipment">+ Equipamento</button></div>
+        <div class="item-list">
+          {{#each equipment as |item|}}
+            <div class="item-row" data-item-id="{{item._id}}">
+              <span>{{item.name}}</span>
+              <span>Qtd {{item.system.quantity}}</span>
+              <span>Peso {{item.system.weight}}</span>
+              <div class="row-actions"><button type="button" data-action="item-edit">Editar</button><button type="button" data-action="item-delete">X</button></div>
+            </div>
+          {{/each}}
+        </div>
+      </section>
+    </div>
+
+    <div class="tab" data-group="primary" data-tab="magia">
+      {{#if system.spells.enabled}}
+        <section class="panel">
+          <h3>Espaços de magia</h3>
+          <div class="grid-6 compact">
+            {{#each system.spells as |slot circle|}}
+              {{#unless (eq circle 'enabled')}}
+                <label>{{circle}}º<input type="number" name="system.spells.{{circle}}.value" value="{{slot.value}}" max="{{slot.max}}"/> / {{slot.max}}</label>
+              {{/unless}}
+            {{/each}}
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-header"><h3>Magias</h3><button type="button" data-action="item-create" data-type="spell">+ Magia</button></div>
+          <div class="item-list">
+            {{#each spells as |item|}}
+              <div class="item-row" data-item-id="{{item._id}}">
+                <span>{{item.name}}</span>
+                <span>{{item.system.circle}}º círculo</span>
+                <span>{{item.system.tradition}}</span>
+                <div class="row-actions"><button type="button" data-action="item-edit">Editar</button><button type="button" data-action="item-delete">X</button></div>
+              </div>
+            {{/each}}
+          </div>
+        </section>
+        {{#if system.classData.turnUndead}}
+        <section class="panel">
+          <h3>Expulsar mortos-vivos</h3>
+          <p>Tabela armazenada no ator para consulta rápida; os valores seguem a tabela pública de Caves & Hexes.</p>
+          <pre>{{json system.classData.turnUndead}}</pre>
+        </section>
+        {{/if}}
+      {{else}}
+        <section class="panel"><p>Esta classe não possui progressão de magias.</p></section>
+      {{/if}}
+    </div>
+
+    <div class="tab" data-group="primary" data-tab="habilidades">
+      <section class="panel">
+        <h3>Características de classe</h3>
+        <ul>
+          {{#each system.classData.features as |feature|}}<li>{{feature}}</li>{{/each}}
+        </ul>
+      </section>
+      {{#if system.classData.executionMultiplier}}
+      <section class="panel">
+        <h3>Ladrão</h3>
+        <div class="grid-2 compact">
+          <div><strong>Execução:</strong> {{system.classData.executionMultiplier}}</div>
+          <div><strong>Ladinagem base:</strong> {{system.classData.ladinagem}}</div>
+        </div>
+        <div class="grid-3 compact">
+          {{#each system.classData.thiefAbilities as |value key|}}
+            <button type="button" data-action="roll-ladinagem" data-ability="{{key}}">{{key}} — {{value}}</button>
+          {{/each}}
+        </div>
+      </section>
+      {{/if}}
+      <section class="panel">
+        <div class="panel-header"><h3>Habilidades/Features</h3><button type="button" data-action="item-create" data-type="feature">+ Habilidade</button></div>
+        <div class="item-list">
+          {{#each features as |item|}}
+            <div class="item-row" data-item-id="{{item._id}}">
+              <span>{{item.name}}</span>
+              <div class="row-actions"><button type="button" data-action="item-edit">Editar</button><button type="button" data-action="item-delete">X</button></div>
+            </div>
+          {{/each}}
+        </div>
+      </section>
+    </div>
+
+    <div class="tab" data-group="primary" data-tab="notas">
+      <section class="panel">
+        <h3>Biografia e notas</h3>
+        <textarea name="system.details.biography" rows="18">{{system.details.biography}}</textarea>
+      </section>
+    </div>
+  </section>
+</form>

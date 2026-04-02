@@ -1,0 +1,40 @@
+{
+  "id": "cnh",
+  "title": "Caves & Hexes",
+  "description": "Sistema não-oficial para Foundry VTT inspirado na arquitetura C&H e adaptado às classes públicas de Caves & Hexes.",
+  "version": "0.3.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.359"
+  },
+  "authors": [
+    {
+      "name": "OpenAI"
+    }
+  ],
+  "esmodules": [
+    "src/cnh.js"
+  ],
+  "styles": [
+    "styles/cnh.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "packs": [],
+  "relationships": {},
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "hp",
+  "secondaryTokenAttribute": null,
+  "url": "",
+  "manifest": "",
+  "download": "",
+  "license": "See README for source/licensing notes"
+}

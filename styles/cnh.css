@@ -1,0 +1,34 @@
+.cnh.sheet .window-content, .cnh-sheet {
+  background: #f5f0e6;
+  color: #1f1a14;
+}
+.cnh-sheet { padding: 0.75rem; font-size: 14px; }
+.cnh-sheet .grid-2, .cnh-sheet .grid-3, .cnh-sheet .grid-5, .cnh-sheet .grid-6 { display:grid; gap:0.5rem; }
+.cnh-sheet .grid-2 { grid-template-columns: repeat(2, 1fr); }
+.cnh-sheet .grid-3 { grid-template-columns: repeat(3, 1fr); }
+.cnh-sheet .grid-5 { grid-template-columns: repeat(5, 1fr); }
+.cnh-sheet .grid-6 { grid-template-columns: repeat(6, 1fr); }
+.cnh-sheet .compact label, .cnh-sheet .compact button { font-size: 12px; }
+.cnh-sheet .sheet-header { margin-bottom: 0.75rem; }
+.cnh-sheet .identity-row { display:flex; gap:0.75rem; align-items:flex-start; }
+.cnh-sheet .identity-fields { flex:1; display:flex; flex-direction:column; gap:0.5rem; }
+.cnh-sheet img.profile { width:96px; height:96px; object-fit:cover; border:1px solid #6c5e4b; }
+.cnh-sheet img.profile.small { width:64px; height:64px; }
+.cnh-sheet .summary-boxes { align-content:start; }
+.cnh-sheet .stat-box, .cnh-sheet .panel, .cnh-sheet .item-row {
+  background: rgba(255,255,255,.6);
+  border: 1px solid #bba98f;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+.cnh-sheet .tabs { display:flex; gap:0.5rem; margin: 0.5rem 0 0.75rem; border-bottom:1px solid #bba98f; }
+.cnh-sheet .tabs .item { padding: 0.35rem 0.75rem; }
+.cnh-sheet .panel { margin-bottom: 0.75rem; }
+.cnh-sheet .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem; }
+.cnh-sheet .item-list { display:flex; flex-direction:column; gap:0.35rem; }
+.cnh-sheet .item-row { display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:0.5rem; align-items:center; }
+.cnh-sheet .row-actions { display:flex; gap:0.25rem; justify-content:flex-end; }
+.cnh-sheet input[type="text"], .cnh-sheet input[type="number"], .cnh-sheet select, .cnh-sheet textarea {
+  width:100%; background:white; border:1px solid #bba98f; border-radius:4px; padding:0.25rem;
+}
+.cnh-sheet textarea { min-height: 120px; resize: vertical; }

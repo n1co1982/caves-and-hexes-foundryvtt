@@ -1,0 +1,37 @@
+<form class="cnh-sheet {{cssClass}}" autocomplete="off">
+  <header class="sheet-header grid-2">
+    <div class="identity-row">
+      <img class="profile" src="{{actor.img}}" data-edit="img" title="{{actor.name}}"/>
+      <div class="identity-fields">
+        <input name="name" type="text" value="{{actor.name}}" placeholder="Nome"/>
+        <div class="grid-3 compact">
+          <label>Alinhamento <input type="text" name="system.details.alignment" value="{{system.details.alignment}}"/></label>
+          <label>XP <input type="number" name="system.details.xp" value="{{system.details.xp}}"/></label>
+          <label>Moral <input type="number" name="system.details.morale" value="{{system.details.morale}}"/></label>
+        </div>
+      </div>
+    </div>
+    <div class="summary-boxes grid-2">
+      <div class="stat-box"><span>HP</span><input type="number" name="system.hp.value" value="{{system.hp.value}}"/> / <input type="number" name="system.hp.max" value="{{system.hp.max}}"/></div>
+      <div class="stat-box"><span>HD</span><input type="text" name="system.hp.hd" value="{{system.hp.hd}}"/></div>
+      <div class="stat-box"><span>CA</span><input type="number" name="system.ac.value" value="{{system.ac.value}}"/></div>
+      <div class="stat-box"><span>CA Asc.</span><input type="number" name="system.aac.value" value="{{system.aac.value}}"/></div>
+      <div class="stat-box"><span>TAC0</span><input type="number" name="system.thac0.value" value="{{system.thac0.value}}"/></div>
+      <div class="stat-box"><span>Ataques</span><input type="text" name="system.attacks" value="{{system.attacks}}"/></div>
+    </div>
+  </header>
+  <section class="panel">
+    <h3>Salvaguardas</h3>
+    <div class="grid-5 compact">
+      <label>Morte<input type="number" name="system.saves.death.value" value="{{system.saves.death.value}}"/></label>
+      <label>Varinha<input type="number" name="system.saves.wand.value" value="{{system.saves.wand.value}}"/></label>
+      <label>Paralisia<input type="number" name="system.saves.paralysis.value" value="{{system.saves.paralysis.value}}"/></label>
+      <label>Sopro<input type="number" name="system.saves.breath.value" value="{{system.saves.breath.value}}"/></label>
+      <label>Feitiço<input type="number" name="system.saves.spell.value" value="{{system.saves.spell.value}}"/></label>
+    </div>
+  </section>
+  <section class="panel">
+    <h3>Notas</h3>
+    <textarea name="system.details.biography" rows="14">{{system.details.biography}}</textarea>
+  </section>
+</form>
